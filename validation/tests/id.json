@@ -611,6 +611,40 @@
             ]
         },
         {
+            "description": "fragment reference into an embedded resource with its own ref",
+            "compatibility": "2019",
+            "schema": {
+                "$id": "https://example.com/root.json",
+                "$defs": {
+                    "r": {
+                        "$id": "r.json",
+                        "$ref": "#/$defs/y",
+                        "$defs": {
+                            "x": {
+                                "type": "number"
+                            },
+                            "y": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "$ref": "r.json#/$defs/x"
+            },
+            "tests": [
+                {
+                    "description": "number matches the fragment target",
+                    "data": 1,
+                    "valid": true
+                },
+                {
+                    "description": "string matches the resource ref but not the fragment target",
+                    "data": "a",
+                    "valid": false
+                }
+            ]
+        },
+        {
             "description": "URN ref with nested pointer ref",
             "compatibility": "2019",
             "schema": {
