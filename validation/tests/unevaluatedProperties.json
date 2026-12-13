@@ -117,6 +117,64 @@
             ]
         },
         {
+            "description": "unevaluatedProperties with JavaScript prototype property names",
+            "compatibility": "2019",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "a": {
+                        "type": "string"
+                    }
+                },
+                "patternProperties": {
+                    "^x-": true
+                },
+                "unevaluatedProperties": false
+            },
+            "tests": [
+                {
+                    "description": "property evaluated by properties",
+                    "data": {"a": "1"},
+                    "valid": true
+                },
+                {
+                    "description": "properties evaluated by both applicators",
+                    "data": {"a": "1", "x-extra": 1},
+                    "valid": true
+                },
+                {
+                    "description": "ordinary unevaluated property",
+                    "data": {"a": "1", "zz": "extra"},
+                    "valid": false
+                },
+                {
+                    "description": "unevaluated toString property",
+                    "data": {"a": "1", "toString": "x"},
+                    "valid": false
+                },
+                {
+                    "description": "unevaluated __proto__ property",
+                    "data": {"__proto__": 1},
+                    "valid": false
+                },
+                {
+                    "description": "unevaluated constructor property",
+                    "data": {"constructor": 1},
+                    "valid": false
+                },
+                {
+                    "description": "unevaluated valueOf property",
+                    "data": {"valueOf": 1},
+                    "valid": false
+                },
+                {
+                    "description": "unevaluated hasOwnProperty property",
+                    "data": {"hasOwnProperty": 1},
+                    "valid": false
+                }
+            ]
+        },
+        {
             "description": "unevaluatedProperties with adjacent bool additionalProperties",
             "compatibility": "2019",
             "schema": {
