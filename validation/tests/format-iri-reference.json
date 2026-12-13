@@ -65,6 +65,31 @@
             },
             "tests": [
                 {
+                    "description": "non-breaking space in path",
+                    "data": "/a\u00a0b",
+                    "valid": true
+                },
+                {
+                    "description": "Unicode line separator in path",
+                    "data": "/a\u2028b",
+                    "valid": true
+                },
+                {
+                    "description": "ideographic space in path",
+                    "data": "/a\u3000b",
+                    "valid": true
+                },
+                {
+                    "description": "ASCII space in path",
+                    "data": "/a b",
+                    "valid": false
+                },
+                {
+                    "description": "C1 next-line control character in path",
+                    "data": "/a\u0085b",
+                    "valid": false
+                },
+                {
                     "description": "a valid IRI",
                     "data": "http://ƒøø.ßår/?∂éœ=πîx#πîüx",
                     "valid": true
